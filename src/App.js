@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import CarritosBebe from "./pages/CarritosBebe";
+import Vehiculos from "./pages/Vehiculos";
+import Juegos from "./pages/Juegos";
+import AireLibre from "./pages/AireLibre";
+import Mochilas from "./pages/Mochilas";
+import Muñecos from "./pages/Muñecos";
+import BebesDeJuguete from "./pages/BebesDeJuguete";
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/carritos" element={<CarritosBebe />} />
+        <Route path="/vehiculos" element={<Vehiculos />} />
+        <Route path="/juegos" element={<Juegos />} />
+        <Route path="/aire-libre" element={<AireLibre />} />
+        <Route path="/mochilas" element={<Mochilas />} />
+        <Route path="/muñecos" element={<Muñecos />} />
+        <Route path="/bebes" element={<BebesDeJuguete />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

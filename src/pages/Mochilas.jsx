@@ -1,0 +1,39 @@
+import { useEffect, useState } from "react";
+import ProductCard from "../components/ProductCard";
+import { Link } from "react-router-dom";
+
+function Mochilas() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("https://infanzaback.onrender.com/api/products")
+      .then((res) => res.json())
+      .then((data) => {
+        const filtered = data.filter(
+          (product) => product.section === "mochilas"
+        );
+        setProducts(filtered);
+        setLoading(false);
+      })
+      .catch((error) => console.error("Error:", error));
+  }, []);
+
+  return (
+    <div className="container">
+      {loading && <h2>Cargando...</h2>}
+
+      <div className="row">
+        {products.map((product) => (
+          <ProductCard key={product._id} product={product} />
+        ))}
+      </div>
+
+      <Link to="/" className="btn btn-secondary mb-4">
+        Volver
+      </Link>
+    </div>
+  );
+}
+
+export default Mochilas;
