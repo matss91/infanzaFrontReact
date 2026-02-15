@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 function AireLibre() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
+  const irAlCarrito = () => {
+    navigate("/cart"); // Esto no recarga la página
+  };
   useEffect(() => {
     fetch("https://infanzaback.onrender.com/api/products")
       .then((res) => res.json())
@@ -24,11 +29,15 @@ function AireLibre() {
 
       <div className="row">
         {products.map((product) => (
+          <>
           <ProductCard key={product._id} product={product} />
+          
+          </>
         ))}
       </div>
 
       <Link to="/" className="btn btn-secondary mb-4">
+      <button onClick={irAlCarrito}>Ir al carrito</button>
         Volver
       </Link>
     </div>
