@@ -8,7 +8,7 @@ function Menu() {
   };
 
   return (
-    <select onChange={handleChange} defaultValue="">
+    <select className="menu" onChange={handleChange} defaultValue="">
       <option value="" disabled hidden>
         Categorías
       </option>

@@ -11,3 +11,93 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+#contenedor-imagen {
+  position: relative;
+  width: 100vw;
+  height:100vh;
+}
+
+
+
+
+
+#menu {
+
+   border: none; /* O border: 0; */
+  width:95vw;
+  margin-bottom:170px ;
+  appearance: none;          /* Quita la flecha por defecto */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+outline: none;
+ 
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 15px;
+
+  padding-right: 35px; /* espacio para el ícono */
+}
+
+#header{
+  background-color:rgb(178, 236, 162);
+  height: 100px;
+   display: flex;              /* Activa Flexbox */
+    align-items: center;        /* Centra verticalmente */
+       /* Centra horizontalmente (opcional) */
+  
+
+  
+  
+}
+
+#titulo{
+  
+  font-size: 40px;
+  color:white ;
+}
+  
+
+
+
+
+
+
+.contenedor {
+    
+    display: flex;
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Opcional: Centra horizontalmente */
+  /* Para que funcione, el padre debe tener una altura definida (ej: height: 100vh;) */
+
+}
+
+
+.contenedor {
+  display: flex; /* Activa Flexbox */
+  flex-wrap: wrap; /* Permite que los ítems pasen a la siguiente línea */
+  gap: 20px; /* Espacio entre ítems */
+}
+
+
+li{
+  list-style-type: none;
+}
+
+.menu {
+  width: 30vw;
+  height: 10vh;
+  font-size: 2.5rem;
+}
+.foto{
+  width: 30vw;
+}
+@media (max-width: 768px) {
+  .menu {
+     width: 50vw;
+  height: 10vh;
+   font-size: 1.5rem;
+  }
+  .foto{
+     width: 100vw;
+  }
+}
