@@ -32,9 +32,9 @@ const navigate = useNavigate();
           <ProductCard key={product._id} product={product} />
         ))}
       </div>
-
+ <button onClick={irAlCarrito}>Ir al carrito</button>
       <Link to="/" className="btn btn-secondary mb-4">
-       <button onClick={irAlCarrito}>Ir al carrito</button>
+      
         Volver
       </Link>
     </div>

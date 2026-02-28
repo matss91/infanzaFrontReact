@@ -34,9 +34,10 @@ const navigate = useNavigate();
       </div>
 
       <Link to="/" className="btn btn-secondary mb-4">
-      <button onClick={irAlCarrito}>Ir al carrito</button>
+      
         Volver
       </Link>
+      <button onClick={irAlCarrito}>Ir al carrito</button>
     </div>
   );
 }

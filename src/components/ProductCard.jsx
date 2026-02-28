@@ -2,9 +2,13 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
 function ProductCard({ product }) {
-  const { addToCart,cart} = useContext(CartContext);
+  const { addToCart,deleteToCart,cart} = useContext(CartContext);
   const agregarProducto = (product) => {
     addToCart(product)
+    
+  };
+  const eliminarProducto = (product) => {
+    deleteToCart(product)
     
   };
   const mostrarProductos=(protuct)=>{
@@ -23,6 +27,13 @@ function ProductCard({ product }) {
         >
            <p>{cart.find(u => u._id === product._id)?.quantity}</p>
           Agregar al carrito
+        </button>
+        <button
+          className="btn btn-primary"
+          onClick={() => eliminarProducto(product)}  
+        >
+           <p>{cart.find(u => u._id === product._id)?.quantity}</p>
+          eliminar del carrito
         </button>
       </div>
     </div>
