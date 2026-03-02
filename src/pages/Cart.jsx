@@ -1,13 +1,28 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import axios from"axios"
 function Cart() {
     
   const { cart, removeFromCart, clearCart } = useContext(CartContext);
 
   const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+const [email, setEmail] = useState("");
 
+const handleSendEmail = async () => {
+  try {
+    await axios.post("http://localhost:4000/api/cart", {
+      email,
+      cart,
+      total,
+    });
+
+    alert("Correo enviado correctamente");
+  } catch (error) {
+    alert("Error enviando correo");
+  }
+};
   return (
     <div className="container">
       <h2>Mi Carrito</h2>
@@ -40,6 +55,17 @@ function Cart() {
           <Link to="/" className="btn btn-primary">
             Seguir comprando
           </Link>
+          <input
+  type="email"
+  className="form-control mb-2"
+  placeholder="Ingresa tu email"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+/>
+
+<button className="btn btn-success" onClick={handleSendEmail}>
+  Finalizar compra y enviar correo
+</button>
         </>
       )}
     </div>
