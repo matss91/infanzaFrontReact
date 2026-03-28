@@ -1,0 +1,9 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+}
+.content {
+  padding-top: 70px; /* ajustá según altura del navbar */
+}

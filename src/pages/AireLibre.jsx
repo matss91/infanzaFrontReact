@@ -24,7 +24,7 @@ function AireLibre() {
   }, []);
 
   return (
-    <div className="container">
+    <div   className="container">
       {loading && <h2>Cargando...</h2>}
 
       <div className="row">
@@ -35,13 +35,16 @@ function AireLibre() {
           </>
         ))}
       </div>
-<button onClick={irAlCarrito}>Ir al carrito</button>
-      <Link to="/" className="btn btn-secondary mb-4">
-      
-        Volver
-      </Link>
+<Link
+  to="/"
+  className="btn btn-secondary mb-4"
+  
+>
+  Volver
+</Link>
     </div>
   );
 }
 
 export default  AireLibre;
+

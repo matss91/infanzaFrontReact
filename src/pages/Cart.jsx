@@ -12,12 +12,12 @@ const [email, setEmail] = useState("");
 
 const handleSendEmail = async () => {
   try {
-    await axios.post("http://localhost:4000/api/cart", {
+   /*  await axios.post("http://localhost:4000/api/cart", {
       email,
       cart,
       total,
-    });
-
+    }); */
+console.log(cart);
     alert("Correo enviado correctamente");
   } catch (error) {
     alert("Error enviando correo");

@@ -32,10 +32,20 @@ const navigate = useNavigate();
           <ProductCard key={product._id} product={product} />
         ))}
       </div>
- <button onClick={irAlCarrito}>Ir al carrito</button>
-      <Link to="/" className="btn btn-secondary mb-4">
-        Volver
-      </Link>
+ 
+    <Link
+  to="/"
+  className="btn btn-secondary mb-4"
+  style={{
+    padding: "6px 12px",  // menos relleno horizontal
+    fontSize: "14px",     // tamaño de texto más cómodo
+    maxWidth: "120px",    // evita que se alargue demasiado
+    width: "auto",        // ancho según contenido
+    textAlign: "center",  // centra el texto
+  }}
+>
+  Volver
+</Link>
     </div>
   );
 }

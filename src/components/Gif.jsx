@@ -1,7 +1,7 @@
 function Gif() {
   return (
   <div>
-  <img className="foto" src="/presentacion.gif"></img>
+  <img style={{ height:"50vh",width:"50vw" }} className="foto" src="/gifcentrado.gif"></img>
     </div>
   );
 }
